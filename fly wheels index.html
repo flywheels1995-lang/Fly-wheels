@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fly Wheels — Premium Used Cars</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0a0a0a;
+    --white: #f5f0e8;
+    --cream: #ede8dc;
+    --gold: #c9a84c;
+    --gold-light: #e8c97a;
+    --red: #c0392b;
+    --gray: #2a2a2a;
+    --gray2: #444;
+    --gray3: #888;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+  }
+
+  /* ─── NAVBAR ─── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 48px;
+    background: rgba(10,10,10,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(201,168,76,0.2);
+  }
+  .logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem;
+    letter-spacing: 4px;
+    color: var(--gold);
+    cursor: pointer;
+  }
+  .logo span { color: var(--white); }
+  .nav-links { display: flex; gap: 32px; align-items: center; }
+  .nav-links a {
+    color: var(--gray3); font-size: 0.85rem; letter-spacing: 2px;
+    text-transform: uppercase; text-decoration: none; cursor: pointer;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover, .nav-links a.active { color: var(--gold); }
+  .admin-btn {
+    background: transparent; border: 1px solid var(--gold);
+    color: var(--gold); padding: 8px 20px;
+    font-family: 'Space Mono', monospace; font-size: 0.75rem;
+    letter-spacing: 2px; cursor: pointer; transition: all 0.2s;
+  }
+  .admin-btn:hover { background: var(--gold); color: var(--black); }
+
+  /* ─── PAGES ─── */
+  .page { display: none; }
+  .page.active { display: block; }
+
+  /* ─── HERO ─── */
+  #hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 120px 48px 80px;
+    position: relative; overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0; z-index: 0;
+    background:
+      radial-gradient(ellipse 70% 60% at 80% 50%, rgba(201,168,76,0.07) 0%, transparent 70%),
+      repeating-linear-gradient(90deg, rgba(255,255,255,0.015) 0px, rgba(255,255,255,0.015) 1px, transparent 1px, transparent 80px),
+      repeating-linear-gradient(0deg, rgba(255,255,255,0.015) 0px, rgba(255,255,255,0.015) 1px, transparent 1px, transparent 80px);
+  }
+  .hero-eyebrow {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.75rem; letter-spacing: 4px;
+    color: var(--gold); text-transform: uppercase;
+    margin-bottom: 24px; position: relative; z-index: 1;
+    animation: fadeUp 0.6s ease both;
+  }
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(5rem, 12vw, 11rem);
+    line-height: 0.9; letter-spacing: 2px;
+    position: relative; z-index: 1;
+    animation: fadeUp 0.6s 0.1s ease both;
+  }
+  .hero-title .accent { color: var(--gold); }
+  .hero-sub {
+    max-width: 480px; margin-top: 32px;
+    color: var(--gray3); font-size: 1.05rem; line-height: 1.7;
+    position: relative; z-index: 1;
+    animation: fadeUp 0.6s 0.2s ease both;
+  }
+  .hero-cta {
+    display: flex; gap: 16px; margin-top: 48px;
+    position: relative; z-index: 1;
+    animation: fadeUp 0.6s 0.3s ease both;
+  }
+  .btn-primary {
+    background: var(--gold); color: var(--black);
+    border: none; padding: 16px 40px;
+    font-family: 'Space Mono', monospace; font-size: 0.85rem;
+    letter-spacing: 2px; cursor: pointer;
+    text-transform: uppercase; transition: all 0.2s;
+  }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+  .btn-ghost {
+    background: transparent; color: var(--white);
+    border: 1px solid rgba(255,255,255,0.3); padding: 16px 40px;
+    font-family: 'Space Mono', monospace; font-size: 0.85rem;
+    letter-spacing: 2px; cursor: pointer;
+    text-transform: uppercase; transition: all 0.2s;
+  }
+  .btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
+
+  .hero-stats {
+    display: flex; gap: 64px; margin-top: 80px;
+    position: relative; z-index: 1;
+    animation: fadeUp 0.6s 0.4s ease both;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    padding-top: 40px;
+  }
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.8rem; color: var(--gold); letter-spacing: 2px;
+  }
+  .stat-label {
+    font-size: 0.75rem; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--gray3); margin-top: 4px;
+  }
+
+  /* ─── BROWSE PAGE ─── */
+  #browse { padding: 120px 48px 80px; min-height: 100vh; }
+
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3.5rem; letter-spacing: 3px; margin-bottom: 8px;
+  }
+  .section-title .accent { color: var(--gold); }
+
+  .filters {
+    display: flex; gap: 12px; margin: 32px 0 48px; flex-wrap: wrap;
+    align-items: center;
+  }
+  .filter-btn {
+    background: transparent; border: 1px solid var(--gray2);
+    color: var(--gray3); padding: 10px 24px;
+    font-family: 'Space Mono', monospace; font-size: 0.75rem;
+    letter-spacing: 2px; cursor: pointer; transition: all 0.2s;
+    text-transform: uppercase;
+  }
+  .filter-btn:hover, .filter-btn.active {
+    background: var(--gold); border-color: var(--gold); color: var(--black);
+  }
+  .search-input {
+    background: var(--gray); border: 1px solid var(--gray2);
+    color: var(--white); padding: 10px 20px;
+    font-family: 'DM Sans', sans-serif; font-size: 0.9rem;
+    outline: none; flex: 1; min-width: 200px; max-width: 320px;
+  }
+  .search-input::placeholder { color: var(--gray3); }
+  .search-input:focus { border-color: var(--gold); }
+
+  .cars-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 24px;
+  }
+
+  .car-card {
+    background: var(--gray);
+    border: 1px solid rgba(255,255,255,0.06);
+    overflow: hidden; cursor: pointer;
+    transition: transform 0.2s, border-color 0.2s;
+    animation: fadeUp 0.4s ease both;
+  }
+  .car-card:hover { transform: translateY(-4px); border-color: var(--gold); }
+
+  .car-img-wrap {
+    position: relative; height: 200px; overflow: hidden;
+    background: #1a1a1a;
+  }
+  .car-img-wrap img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s; }
+  .car-card:hover .car-img-wrap img { transform: scale(1.05); }
+  .car-type-badge {
+    position: absolute; top: 12px; left: 12px;
+    background: var(--black); color: var(--gold);
+    font-family: 'Space Mono', monospace; font-size: 0.65rem;
+    letter-spacing: 2px; padding: 4px 10px; text-transform: uppercase;
+  }
+  .car-condition-badge {
+    position: absolute; top: 12px; right: 12px;
+    font-family: 'Space Mono', monospace; font-size: 0.65rem;
+    letter-spacing: 1px; padding: 4px 10px; text-transform: uppercase;
+  }
+  .condition-excellent { background: #1a3a2a; color: #4caf50; }
+  .condition-good { background: #1a2a3a; color: #64b5f6; }
+  .condition-fair { background: #3a2a1a; color: #ffb74d; }
+
+  .car-info { padding: 20px; }
+  .car-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.5rem; letter-spacing: 2px; margin-bottom: 4px;
+  }
+  .car-owner {
+    font-size: 0.75rem; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--gray3); margin-bottom: 16px;
+  }
+  .car-meta {
+    display: flex; gap: 16px; margin-bottom: 16px; flex-wrap: wrap;
+  }
+  .car-meta-item {
+    font-family: 'Space Mono', monospace; font-size: 0.72rem;
+    color: var(--gray3); letter-spacing: 1px;
+  }
+  .car-meta-item span { color: var(--white); }
+  .car-footer {
+    display: flex; justify-content: space-between; align-items: center;
+    border-top: 1px solid rgba(255,255,255,0.06); padding-top: 16px;
+    margin-top: 4px;
+  }
+  .car-price {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.8rem; color: var(--gold); letter-spacing: 2px;
+  }
+  .whatsapp-btn {
+    background: #25d366; color: #fff; border: none;
+    padding: 10px 20px; font-family: 'Space Mono', monospace;
+    font-size: 0.7rem; letter-spacing: 1px; cursor: pointer;
+    display: flex; align-items: center; gap: 8px;
+    transition: all 0.2s; text-transform: uppercase;
+  }
+  .whatsapp-btn:hover { background: #1db954; transform: scale(1.04); }
+
+  .no-cars {
+    grid-column: 1/-1; text-align: center; padding: 80px 0;
+    color: var(--gray3); font-family: 'Space Mono', monospace;
+  }
+
+  /* ─── ADMIN PAGE ─── */
+  #admin { padding: 120px 48px 80px; min-height: 100vh; }
+
+  .admin-header {
+    display: flex; justify-content: space-between; align-items: flex-start;
+    margin-bottom: 48px; flex-wrap: wrap; gap: 24px;
+  }
+
+  .admin-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+  @media(max-width: 900px) { .admin-grid { grid-template-columns: 1fr; } }
+
+  .form-panel {
+    background: var(--gray); border: 1px solid rgba(255,255,255,0.06);
+    padding: 32px;
+  }
+  .form-panel h3 {
+    font-family: 'Bebas Neue', sans-serif; font-size: 1.8rem;
+    letter-spacing: 3px; color: var(--gold); margin-bottom: 28px;
+  }
+
+  .form-group { margin-bottom: 20px; }
+  .form-label {
+    display: block; font-family: 'Space Mono', monospace;
+    font-size: 0.7rem; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--gray3); margin-bottom: 8px;
+  }
+  .form-input, .form-select, .form-textarea {
+    width: 100%; background: var(--black); border: 1px solid var(--gray2);
+    color: var(--white); padding: 12px 16px;
+    font-family: 'DM Sans', sans-serif; font-size: 0.95rem;
+    outline: none; transition: border-color 0.2s;
+  }
+  .form-input:focus, .form-select:focus, .form-textarea:focus {
+    border-color: var(--gold);
+  }
+  .form-select option { background: var(--gray); }
+  .form-textarea { resize: vertical; min-height: 80px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+  .img-upload-area {
+    border: 2px dashed var(--gray2); padding: 32px;
+    text-align: center; cursor: pointer;
+    transition: border-color 0.2s; position: relative;
+  }
+  .img-upload-area:hover { border-color: var(--gold); }
+  .img-upload-area input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+  .upload-icon { font-size: 2rem; margin-bottom: 8px; }
+  .upload-text { color: var(--gray3); font-size: 0.85rem; }
+  .upload-preview { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+  .preview-img { width: 64px; height: 64px; object-fit: cover; border: 1px solid var(--gold); }
+
+  .form-submit {
+    width: 100%; background: var(--gold); color: var(--black);
+    border: none; padding: 16px; font-family: 'Space Mono', monospace;
+    font-size: 0.85rem; letter-spacing: 3px; cursor: pointer;
+    text-transform: uppercase; margin-top: 8px; transition: all 0.2s;
+  }
+  .form-submit:hover { background: var(--gold-light); }
+
+  /* Admin listings panel */
+  .listings-panel {
+    background: var(--gray); border: 1px solid rgba(255,255,255,0.06);
+    padding: 32px; overflow-y: auto; max-height: 800px;
+  }
+  .listings-panel h3 {
+    font-family: 'Bebas Neue', sans-serif; font-size: 1.8rem;
+    letter-spacing: 3px; color: var(--gold); margin-bottom: 24px;
+  }
+
+  .admin-car-item {
+    display: flex; align-items: center; gap: 16px;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    padding: 16px 0; animation: fadeUp 0.3s ease both;
+  }
+  .admin-car-thumb {
+    width: 72px; height: 56px; object-fit: cover;
+    background: #1a1a1a; flex-shrink: 0;
+  }
+  .admin-car-info { flex: 1; }
+  .admin-car-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.1rem; letter-spacing: 2px;
+  }
+  .admin-car-meta { font-size: 0.75rem; color: var(--gray3); margin-top: 2px; }
+  .admin-car-price { font-family: 'Bebas Neue', sans-serif; color: var(--gold); font-size: 1.1rem; }
+  .delete-btn {
+    background: transparent; border: 1px solid var(--gray2);
+    color: var(--gray3); padding: 6px 12px; cursor: pointer;
+    font-size: 0.8rem; transition: all 0.2s; flex-shrink: 0;
+  }
+  .delete-btn:hover { background: var(--red); border-color: var(--red); color: white; }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ─── TOAST ─── */
+  .toast {
+    position: fixed; bottom: 32px; right: 32px; z-index: 999;
+    background: var(--gold); color: var(--black);
+    font-family: 'Space Mono', monospace; font-size: 0.8rem;
+    letter-spacing: 1px; padding: 14px 28px;
+    transform: translateY(80px); opacity: 0;
+    transition: all 0.3s ease;
+  }
+  .toast.show { transform: translateY(0); opacity: 1; }
+
+  /* ─── FOOTER ─── */
+  footer {
+    border-top: 1px solid rgba(255,255,255,0.06);
+    padding: 32px 48px;
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 16px;
+  }
+  .footer-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.4rem; letter-spacing: 4px; color: var(--gold);
+  }
+  .footer-text { font-size: 0.8rem; color: var(--gray3); }
+
+  @media(max-width: 768px) {
+    nav { padding: 16px 24px; }
+    .nav-links { gap: 16px; }
+    #hero, #browse, #admin { padding-left: 24px; padding-right: 24px; }
+    .hero-stats { gap: 32px; flex-wrap: wrap; }
+    .form-row { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="logo" onclick="showPage('home')">FLY<span>WHEELS</span></div>
+  <div class="nav-links">
+    <a onclick="showPage('home')" id="nav-home" class="active">Home</a>
+    <a onclick="showPage('browse')" id="nav-browse">Browse Cars</a>
+    <button class="admin-btn" onclick="showPage('admin')">Admin Panel</button>
+  </div>
+</nav>
+
+<!-- HOME PAGE -->
+<div id="home" class="page active">
+  <section id="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-eyebrow">✦ Premium Used Cars • Est. 2024</div>
+    <h1 class="hero-title">FLY<br><span class="accent">WHEELS</span></h1>
+    <p class="hero-sub">Your trusted destination for quality private and taxi vehicles. Every car inspected, every deal transparent.</p>
+    <div class="hero-cta">
+      <button class="btn-primary" onclick="showPage('browse')">Browse Cars</button>
+      <button class="btn-ghost" onclick="contactWhatsApp('general')">WhatsApp Us</button>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num" id="stat-total">0</div>
+        <div class="stat-label">Cars Available</div>
+      </div>
+      <div>
+        <div class="stat-num">2</div>
+        <div class="stat-label">Categories</div>
+      </div>
+      <div>
+        <div class="stat-num">100%</div>
+        <div class="stat-label">Inspected</div>
+      </div>
+    </div>
+  </section>
+  <footer>
+    <div class="footer-logo">FLYWHEELS</div>
+    <div class="footer-text">© 2024 Fly Wheels. All rights reserved.</div>
+  </footer>
+</div>
+
+<!-- BROWSE PAGE -->
+<div id="browse" class="page">
+  <div style="padding: 120px 48px 80px; min-height:100vh;">
+    <div class="section-title">ALL <span class="accent">CARS</span></div>
+    <div style="color:var(--gray3); font-size:0.85rem; letter-spacing:1px;">Find your perfect match below</div>
+    <div class="filters">
+      <button class="filter-btn active" onclick="filterCars('all', this)">All</button>
+      <button class="filter-btn" onclick="filterCars('private', this)">Private</button>
+      <button class="filter-btn" onclick="filterCars('taxi', this)">Taxi</button>
+      <input class="search-input" type="text" placeholder="Search make, model..." oninput="searchCars(this.value)" id="searchInput">
+    </div>
+    <div class="cars-grid" id="carsGrid"></div>
+  </div>
+  <footer>
+    <div class="footer-logo">FLYWHEELS</div>
+    <div class="footer-text">© 2024 Fly Wheels. All rights reserved.</div>
+  </footer>
+</div>
+
+<!-- ADMIN PAGE -->
+<div id="admin" class="page">
+  <div style="padding: 120px 48px 80px; min-height:100vh;">
+    <div class="admin-header">
+      <div>
+        <div class="section-title">ADMIN <span class="accent">PANEL</span></div>
+        <div style="color:var(--gray3); font-size:0.85rem;">Manage Fly Wheels listings</div>
+      </div>
+    </div>
+    <div class="admin-grid">
+      <!-- ADD CAR FORM -->
+      <div class="form-panel">
+        <h3>ADD NEW CAR</h3>
+        <div class="form-group">
+          <label class="form-label">Car Make & Model</label>
+          <input class="form-input" type="text" id="carName" placeholder="e.g. Toyota Corolla 2020">
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Type</label>
+            <select class="form-select" id="carType">
+              <option value="private">Private</option>
+              <option value="taxi">Taxi</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Condition</label>
+            <select class="form-select" id="carCondition">
+              <option value="Excellent">Excellent</option>
+              <option value="Good">Good</option>
+              <option value="Fair">Fair</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Year</label>
+            <input class="form-input" type="number" id="carYear" placeholder="2020" min="1990" max="2025">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Mileage (km)</label>
+            <input class="form-input" type="number" id="carMileage" placeholder="45000">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Price ($)</label>
+            <input class="form-input" type="number" id="carPrice" placeholder="12500">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Owner Name</label>
+            <input class="form-input" type="text" id="carOwner" placeholder="Owner name">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">WhatsApp Number</label>
+          <input class="form-input" type="text" id="carWhatsapp" placeholder="+1234567890">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Photos</label>
+          <div class="img-upload-area" onclick="document.getElementById('photoInput').click()">
+            <input type="file" id="photoInput" accept="image/*" multiple onchange="previewImages(this)" style="display:none">
+            <div class="upload-icon">📷</div>
+            <div class="upload-text">Click to upload photos</div>
+            <div class="upload-preview" id="uploadPreview"></div>
+          </div>
+        </div>
+        <button class="form-submit" onclick="addCar()">ADD CAR TO LISTINGS</button>
+      </div>
+
+      <!-- CURRENT LISTINGS -->
+      <div class="listings-panel">
+        <h3>CURRENT LISTINGS</h3>
+        <div id="adminList"></div>
+      </div>
+    </div>
+  </div>
+  <footer>
+    <div class="footer-logo">FLYWHEELS</div>
+    <div class="footer-text">© 2024 Fly Wheels. All rights reserved.</div>
+  </footer>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ─── STATE ───
+let cars = [
+  {
+    id: 1, name: 'Toyota Corolla 2019', type: 'private',
+    condition: 'Excellent', year: 2019, mileage: 38000,
+    price: 14500, owner: 'Ahmed Khalid', whatsapp: '+1234567890',
+    photos: ['https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?w=400&q=80']
+  },
+  {
+    id: 2, name: 'Hyundai Elantra 2020', type: 'taxi',
+    condition: 'Good', year: 2020, mileage: 95000,
+    price: 9800, owner: 'Fly Wheels Fleet', whatsapp: '+1234567890',
+    photos: ['https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=400&q=80']
+  },
+  {
+    id: 3, name: 'Kia Sportage 2021', type: 'private',
+    condition: 'Excellent', year: 2021, mileage: 22000,
